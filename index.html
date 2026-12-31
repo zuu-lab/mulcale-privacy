@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<title>MulCale プライバシーポリシー</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #2b2a28;
+    --subtle: #6b6864;
+    --accent: #4b484b;
+    --on-accent: #f6f5f3;
+    --line: #e6e3dd;
+    --line-strong: #cfcbc3;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --surface: #1e1e1d;
+      --text: #ece9e4;
+      --subtle: #9c9891;
+      --accent: #f2f2f2;
+      --on-accent: #232222;
+      --line: #333230;
+      --line-strong: #47443f;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --surface: #1e1e1d;
+    --text: #ece9e4;
+    --subtle: #9c9891;
+    --accent: #f2f2f2;
+    --on-accent: #232222;
+    --line: #333230;
+    --line-strong: #47443f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    color: var(--text);
+    font-family: "Karla", ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding-inline: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  h1, h2 {
+    font-family: "Fraunces", ui-serif, "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    font-weight: 500;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+
+  .page {
+    max-width: 700px;
+    margin-inline: auto;
+    padding-block: 56px 96px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mark-glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    flex: none;
+  }
+
+  .mark-name {
+    font-family: "Fraunces", serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-toggle button {
+    font: inherit;
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    background: transparent;
+    color: var(--subtle);
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lang-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .titleblock h1 {
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 0 0 10px;
+  }
+
+  .meta {
+    color: var(--subtle);
+    font-size: 14px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta span::before {
+    content: "";
+  }
+
+  section.policy { margin-top: 40px; }
+
+  section.policy section {
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section.policy section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--subtle);
+    letter-spacing: 0.02em;
+  }
+
+  section.policy p { margin: 0 0 14px; }
+  section.policy p:last-child { margin-bottom: 0; }
+
+  section.policy ul {
+    margin: 0 0 14px;
+    padding-left: 1.15em;
+  }
+
+  section.policy li { margin-bottom: 8px; }
+  section.policy li:last-child { margin-bottom: 0; }
+  section.policy li strong { font-weight: 700; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  footer.pagefoot {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding-block: 40px 72px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mark">
+      <img class="mark-glyph" src="icon.png" alt="">
+      <span class="mark-name">MulCale</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div id="lang-ja" lang="ja">
+
+    <div class="titleblock">
+      <h1>プライバシーポリシー</h1>
+      <div class="meta"><span>最終更新日: 2026年12月31日</span></div>
+    </div>
+
+    <section class="policy">
+
+      <section id="ja-collect">
+        <h2><span class="num">01</span>収集する情報</h2>
+        <p>本アプリ自体は、氏名・メールアドレス・位置情報などの個人情報を収集しません。アカウント登録も不要です。ただし、無料プランでは広告表示のために外部の広告配信サービスを利用しており、その中で端末に関する技術的な情報が扱われることがあります。詳しくは「広告について」をご覧ください。プレミアム(App内課金)を購入した場合、広告は表示されません。</p>
+      </section>
+
+      <section id="ja-storage">
+        <h2><span class="num">02</span>予定やタスクの取り扱い</h2>
+        <p>本アプリで登録した予定・タスク・場所・リンク・メモ・テンプレート・カレンダー・設定は、すべてお使いの端末内にのみ保存されます。開発者のサーバーへ送信されることはなく、開発者が内容を見ることはできません。iPhoneの標準カレンダーやGoogleカレンダーなど、ほかのカレンダーと連携する機能もありません。</p><div class="card"><p>登録した内容が、広告の配信や広告の対象選びに使われることはありません。広告配信サービスに内容が渡されることもありません。</p></div><p>iPhoneの「iCloudバックアップ」をオンにしている場合は、Apple社の仕組みにより、本アプリのデータも端末全体のバックアップに含まれることがあります。</p>
+      </section>
+
+      <section id="ja-ads">
+        <h2><span class="num">03</span>広告について</h2>
+        <p>本アプリは、無料でご利用いただくために、Google社が提供する広告配信サービス「Google AdMob」を使用して広告を表示しています。AdMobは、広告の配信・不正防止・利用状況の把握のために、IPアドレス(おおよその位置の推定に使われることがあります)、端末に関する情報、広告の表示・タップの履歴などの技術的な情報を取得することがあります。</p><p>本アプリは、興味・関心に合わせた広告(パーソナライズ広告)を使わない設定で広告を読み込みます。他社のアプリやWebサイトをまたいだトラッキングの許可を求めることはなく、広告用の識別子(IDFA)も使用しません。</p><p>プレミアムを購入すると、広告は読み込まれず、表示もされなくなります。</p><div class="card"><p>AdMobによる情報の取り扱いの詳細は、Google社のプライバシーポリシーをご確認ください。<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p></div>
+      </section>
+
+      <section id="ja-device">
+        <h2><span class="num">04</span>端末の機能へのアクセス</h2>
+        <p>本アプリは、次の機能を使用します。いずれも、記載の目的以外には使用しません。</p><ul><li><strong>通知</strong> — 予定やタスクの時刻をお知らせするために使用します。通知は端末の中で予約され、外部のサーバーを経由しません。</li><li><strong>Face ID / Touch ID / パスコード</strong> — 設定画面の「アプリのロック」をオンにした場合にのみ使用します。認証はApple社が提供する端末の仕組みの中で完結しており、顔や指紋の情報そのものを本アプリが見ることはできません。</li></ul>
+      </section>
+
+      <section id="ja-widget">
+        <h2><span class="num">05</span>ウィジェットとリンクについて</h2>
+        <p>ホーム画面のウィジェットを使うために、予定やタスクの内容を、端末内のウィジェット用の保存領域に書き出します。外部に送信することはありません。ウィジェットと通知の内容は、アプリのロックをオンにしていても表示されるため、iPhoneを見た人の目に入ることがあります。</p><p>予定に登録したリンクの「開く」を押すと、ブラウザなどでそのWebページが開きます。開いた先での情報の取り扱いは、そのWebページの運営者の定めによります。</p>
+      </section>
+
+      <section id="ja-backup">
+        <h2><span class="num">06</span>バックアップについて</h2>
+        <p>設定画面の「データ管理」の「バックアップを書き出す」を使うと、予定・タスク・設定などをまとめた1つのファイル(zip形式)を作成できます。</p><div class="card"><p>このファイルは、ユーザー自身が「保存」や「共有」の操作をして初めて端末の外に出ます。本アプリが自動的にどこかへ送信することはありません。ファイルはパスワードで保護されないため、他の人に見られない場所に保管してください。</p></div>
+      </section>
+
+      <section id="ja-purchase">
+        <h2><span class="num">07</span>購入について</h2>
+        <p>プレミアムの購入は、Apple社のApp Storeを通じて処理されます。開発者が、お名前やクレジットカード番号などのお支払い情報を取得することはありません。</p>
+      </section>
+
+      <section id="ja-delete">
+        <h2><span class="num">08</span>データの削除</h2>
+        <p>予定やタスクは、アプリの画面からいつでも削除できます。設定画面の「データ管理」の「すべてのデータを削除」で、まとめて削除することもできます。また、本アプリを端末から削除すると、端末内に保存されたデータも削除されます。削除したデータは元に戻せないため、必要に応じて事前にバックアップを作成してください。</p><p>書き出したバックアップのファイルは、アプリからは削除されません。ご自身で削除してください。</p>
+      </section>
+
+      <section id="ja-children">
+        <h2><span class="num">09</span>子どものプライバシー</h2>
+        <p>本アプリ自体は個人情報を収集しません。ただし、プレミアムを購入していない場合は広告表示のためにGoogle AdMobを使用しているため、お子様が利用される場合は、保護者の方が本ポリシー(特に「広告について」)の内容を事前にご確認ください。本アプリは子どもを主な対象として作られたものではありません。</p>
+      </section>
+
+      <section id="ja-changes">
+        <h2><span class="num">10</span>ポリシーの変更</h2>
+        <p>本ポリシーの内容は、法令の変更やアプリの機能追加に応じて更新されることがあります。重要な変更がある場合は、このページ上の「最終更新日」を更新してお知らせします。</p>
+      </section>
+
+      <section id="ja-contact">
+        <h2><span class="num">11</span>お問い合わせ</h2>
+        <p>本ポリシーについてご質問がある場合は、下記までご連絡ください。</p><p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 MulCale</span>
+      <span><a href="support.html">サポート</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+  <div id="lang-en" hidden lang="en">
+
+    <div class="titleblock">
+      <h1>Privacy Policy</h1>
+      <div class="meta"><span>Last updated: December 31, 2026</span></div>
+    </div>
+
+    <section class="policy">
+
+      <section id="en-collect">
+        <h2><span class="num">01</span>Information we collect</h2>
+        <p>The app itself collects no personal information &mdash; no name, email address, or location. No account or sign-up is required. The free plan does use a third-party service to show ads, which handles some technical device information; see "Advertising" below. If you purchase Premium (an in-app purchase), no ads are shown.</p>
+      </section>
+
+      <section id="en-storage">
+        <h2><span class="num">02</span>Your events and tasks</h2>
+        <p>The events, tasks, places, links, notes, templates, calendars, and settings you enter are stored only on your device. They are never sent to a server run by the developer, and the developer cannot see them. The app does not connect to other calendars such as the iPhone Calendar app or Google Calendar.</p><div class="card"><p>What you enter is never used to deliver or target ads, and is never shared with the advertising service.</p></div><p>If you have iCloud Backup turned on for your iPhone, the app&rsquo;s data may be included in your device backup through Apple&rsquo;s own system.</p>
+      </section>
+
+      <section id="en-ads">
+        <h2><span class="num">03</span>Advertising</h2>
+        <p>To keep the app free, it shows ads using Google&rsquo;s ad service, Google AdMob. AdMob may collect technical information such as your IP address (which may be used to estimate your approximate location), device information, and ad impression/click history, in order to deliver ads, prevent fraud, and measure usage.</p><p>The app requests ads with personalized ads turned off. It does not ask for permission to track you across other companies&rsquo; apps and websites, and it does not use the advertising identifier (IDFA).</p><p>Once you purchase Premium, ads are no longer loaded or shown.</p><div class="card"><p>For details on how AdMob handles information, see Google&rsquo;s Privacy Policy:<br><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p></div>
+      </section>
+
+      <section id="en-device">
+        <h2><span class="num">04</span>Access to device features</h2>
+        <p>The app uses the following device features, only for the purposes described:</p><ul><li><strong>Notifications</strong> &mdash; used to remind you of events and tasks. They are scheduled on your device and do not pass through an external server.</li><li><strong>Face ID / Touch ID / passcode</strong> &mdash; used only if you turn on the app lock ("アプリのロック") in Settings. Authentication happens entirely within Apple&rsquo;s own system; the app never has access to your face or fingerprint data.</li></ul>
+      </section>
+
+      <section id="en-widget">
+        <h2><span class="num">05</span>Widgets and links</h2>
+        <p>To show Home Screen widgets, the app writes your events and tasks to a storage area for widgets on your device. Nothing is sent outside the device. Widgets and notifications are shown even when the app lock is on, so anyone looking at your iPhone may see them.</p><p>When you open a link saved in an event, the web page opens in your browser or another app. How information is handled there is up to the operator of that page.</p>
+      </section>
+
+      <section id="en-backup">
+        <h2><span class="num">06</span>Backups</h2>
+        <p>You can export your events, tasks, and settings into a single file (zip format) from "データ管理" (Data) in Settings.</p><div class="card"><p>This file leaves your device only when you choose to save or share it &mdash; the app never uploads anything on its own. The file is not password-protected, so please keep it somewhere others cannot see it.</p></div>
+      </section>
+
+      <section id="en-purchase">
+        <h2><span class="num">07</span>Purchases</h2>
+        <p>Premium purchases are processed through Apple&rsquo;s App Store. The developer never receives payment information such as your name or card number.</p>
+      </section>
+
+      <section id="en-delete">
+        <h2><span class="num">08</span>Deleting your data</h2>
+        <p>You can delete events and tasks in the app at any time, or delete everything at once from "データ管理" (Data) in Settings. Deleting the app also deletes the data stored on your device. Deleted data cannot be recovered, so please create a backup first if you need one.</p><p>Backup files you have exported are not deleted by the app. Please delete them yourself.</p>
+      </section>
+
+      <section id="en-children">
+        <h2><span class="num">09</span>Children&rsquo;s privacy</h2>
+        <p>The app itself collects no personal information. However, because the free plan uses Google AdMob to show ads, if a child will be using the app, a parent or guardian should review this policy (particularly the "Advertising" section) beforehand. The app is not primarily directed at children.</p>
+      </section>
+
+      <section id="en-changes">
+        <h2><span class="num">10</span>Changes to this policy</h2>
+        <p>This policy may be updated to reflect legal requirements or new app features. Any significant change will be noted by updating the "Last updated" date at the top of this page.</p>
+      </section>
+
+      <section id="en-contact">
+        <h2><span class="num">11</span>Contact</h2>
+        <p>If you have any questions about this policy, please get in touch:</p><p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 MulCale</span>
+      <span><a href="support.html">Support</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var ja = document.getElementById('lang-ja');
+    var en = document.getElementById('lang-en');
+    var btnJa = document.getElementById('btn-ja');
+    var btnEn = document.getElementById('btn-en');
+
+    function show(lang) {
+      var isJa = lang === 'ja';
+      ja.hidden = !isJa;
+      en.hidden = isJa;
+      btnJa.setAttribute('aria-pressed', String(isJa));
+      btnEn.setAttribute('aria-pressed', String(!isJa));
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('mulcale-privacy-lang', lang); } catch (e) {}
+    }
+
+    btnJa.addEventListener('click', function () { show('ja'); });
+    btnEn.addEventListener('click', function () { show('en'); });
+
+    var saved = null;
+    try { saved = localStorage.getItem('mulcale-privacy-lang'); } catch (e) {}
+
+    if (saved === 'en') {
+      show('en');
+    } else if (!saved && /^en/i.test(navigator.language || '')) {
+      show('en');
+    }
+  })();
+</script>

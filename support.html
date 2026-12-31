@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ja">
+<title>MulCale サポート</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #2b2a28;
+    --subtle: #6b6864;
+    --accent: #4b484b;
+    --on-accent: #f6f5f3;
+    --line: #e6e3dd;
+    --line-strong: #cfcbc3;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413;
+      --surface: #1e1e1d;
+      --text: #ece9e4;
+      --subtle: #9c9891;
+      --accent: #f2f2f2;
+      --on-accent: #232222;
+      --line: #333230;
+      --line-strong: #47443f;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #141413;
+    --surface: #1e1e1d;
+    --text: #ece9e4;
+    --subtle: #9c9891;
+    --accent: #f2f2f2;
+    --on-accent: #232222;
+    --line: #333230;
+    --line-strong: #47443f;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--bg);
+  }
+
+  body {
+    color: var(--text);
+    font-family: "Karla", ui-sans-serif, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    padding-inline: 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+
+  h1, h2 {
+    font-family: "Fraunces", ui-serif, "Hiragino Mincho ProN", "Noto Serif JP", serif;
+    font-weight: 500;
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: var(--text); text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: currentColor; }
+
+  .page {
+    max-width: 700px;
+    margin-inline: auto;
+    padding-block: 56px 96px;
+  }
+
+  header.masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mark-glyph {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    flex: none;
+  }
+
+  .mark-name {
+    font-family: "Fraunces", serif;
+    font-size: 19px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .lang-toggle {
+    display: inline-flex;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-toggle button {
+    font: inherit;
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    background: transparent;
+    color: var(--subtle);
+    padding: 6px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .lang-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .titleblock h1 {
+    font-size: clamp(30px, 5vw, 40px);
+    margin: 0 0 10px;
+  }
+
+  .meta {
+    color: var(--subtle);
+    font-size: 14px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta span::before {
+    content: "";
+  }
+
+  section.policy { margin-top: 40px; }
+
+  section.policy section {
+    padding-top: 40px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  section.policy section:first-child {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 40px;
+  }
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  h2 .num {
+    font-family: "Karla", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--subtle);
+    letter-spacing: 0.02em;
+  }
+
+  section.policy p { margin: 0 0 14px; }
+  section.policy p:last-child { margin-bottom: 0; }
+
+  section.policy ul {
+    margin: 0 0 14px;
+    padding-left: 1.15em;
+  }
+
+  section.policy li { margin-bottom: 8px; }
+  section.policy li:last-child { margin-bottom: 0; }
+  section.policy li strong { font-weight: 700; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 14px;
+  }
+
+  .card p:last-child { margin-bottom: 0; }
+
+  footer.pagefoot {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding-block: 40px 72px; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="masthead">
+    <div class="mark">
+      <img class="mark-glyph" src="icon.png" alt="">
+      <span class="mark-name">MulCale</span>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Language / 言語">
+      <button type="button" id="btn-ja" aria-pressed="true">日本語</button>
+      <button type="button" id="btn-en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div id="lang-ja" lang="ja">
+
+    <div class="titleblock">
+      <h1>サポート</h1>
+      <div class="meta">MulCale(iOS)についてのお問い合わせ・よくある質問</div>
+    </div>
+
+    <section class="policy">
+
+      <section id="ja-contact">
+        <h2><span class="num">01</span>お問い合わせ</h2>
+        <p>アプリの不具合報告・ご要望・その他ご質問は、下記のメールアドレスまでご連絡ください。内容を確認し、順次対応いたします。</p><p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p><div class="card"><p>不具合のご報告の際は、お使いのiPhoneの機種とiOSのバージョン、どの画面で何をしたときに起きたかをお知らせいただくと、調査がスムーズです。</p></div>
+      </section>
+
+      <section id="ja-data">
+        <h2><span class="num">02</span>予定はどこに保存されますか</h2>
+        <p>予定とタスクは、すべてお使いのiPhoneの中にのみ保存されます。開発者のサーバーに送信されることはありません。くわしくは<a href="index.html">プライバシーポリシー</a>をご覧ください。</p>
+      </section>
+
+      <section id="ja-backup">
+        <h2><span class="num">03</span>機種変更する時は</h2>
+        <p>設定画面の「データ管理」→「バックアップを書き出す」から、予定・タスク・設定を1つのファイルにまとめて保存できます。パソコンや「ファイル」アプリのiCloud Driveなど、iPhoneの外に保存しておいてください。新しいiPhoneで本アプリを開き、「バックアップから復元」でそのファイルを選ぶと、元の内容が戻ります。</p><div class="card"><p>復元すると、復元先のiPhoneにある予定とタスクは、すべてバックアップの内容に置き換わります。間違えて復元したときは、「復元前に戻す」で戻せます。</p><p>本アプリを削除すると予定も削除されるため、定期的にバックアップを作ることをおすすめします。</p></div>
+      </section>
+
+      <section id="ja-notify">
+        <h2><span class="num">04</span>通知が届かない時</h2>
+        <p>次の点をご確認ください。</p><ul><li>iPhoneの「設定」→「通知」→「MulCale」で、通知が許可されているか</li><li>集中モードやおやすみモードがオンになっていないか</li><li>アプリの設定画面の「予定とタスク」→「通知」がオンになっているか</li><li>予定やタスクの「通知」が「なし」になっていないか</li></ul>
+      </section>
+
+      <section id="ja-calendar">
+        <h2><span class="num">05</span>カレンダーを分けて使う</h2>
+        <p>仕事用・プライベート用など、カレンダーを分けて管理できます。追加は、設定画面の「カレンダー」→「カレンダー管理」から行えます。表示するカレンダーは、画面左上のカレンダー名から切り替えられます。</p><p>無料プランで作れるカレンダーは2つまでです。プレミアムでは、いくつでも作れます。</p>
+      </section>
+
+      <section id="ja-template">
+        <h2><span class="num">06</span>同じ予定をよく入れる時</h2>
+        <p>「テンプレート」に登録しておくと、予定名・色・時刻・場所などをまとめて入れられます。「予定を追加」の画面の「テンプレート」から選んでください。予定を開いて「テンプレートに登録」を押しても登録できます。</p>
+      </section>
+
+      <section id="ja-sync">
+        <h2><span class="num">07</span>ほかのカレンダーとの連携について</h2>
+        <p>本アプリは、安全にシンプルに使えることを大切にしているため、iPhoneの標準カレンダーやGoogleカレンダーなどとの連携機能はありません。</p>
+      </section>
+
+      <section id="ja-lock">
+        <h2><span class="num">08</span>アプリのロックについて</h2>
+        <p>設定画面の「アプリのロック」をオンにすると、アプリを開くときにFace IDやパスコードでの確認が必要になります。ロックを使うには、iPhoneにパスコードが設定されている必要があります。ウィジェットと通知には、ロック中も予定やタスクの名前が表示されます。</p>
+      </section>
+
+      <section id="ja-premium">
+        <h2><span class="num">09</span>プレミアムについて</h2>
+        <p>プレミアムは、1回購入すればずっと使えるApp内課金です。月額料金はかかりません。広告が消え、ホーム画面のウィジェットと、3つ目からのカレンダーが使えるようになります。</p><p>購入は、設定画面のいちばん上の「プレミアムプラン」から行えます。</p><div class="card"><p>機種変更やアプリの入れ直しのあとは、購入したときと同じApple Accountを使っていれば、プレミアムに戻ります。戻らないときは、プレミアムの画面の「購入を復元」を押してください。</p><p>返金のご希望は、Apple社の「問題を報告する」(<a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>)からお申し込みください。お支払いはApple社が管理しているため、開発者からは返金できません。</p></div>
+      </section>
+
+      <section id="ja-widget">
+        <h2><span class="num">10</span>ホーム画面のウィジェットについて</h2>
+        <p>プレミアムでは、月間カレンダー・今日の予定・タスクをホーム画面のウィジェットで確認できます。ホーム画面の何もないところを長押しし、左上の「編集」→「ウィジェットを追加」から「MulCale」を選んでください。背景の色などは、設定画面の「見た目」→「ウィジェット」で変えられます。</p>
+      </section>
+
+      <section id="ja-ads">
+        <h2><span class="num">11</span>広告について</h2>
+        <p>本アプリは、無料でご利用いただくために広告を表示しています。プレミアムを購入すると、広告は表示されなくなります。登録した予定やタスクの内容が広告に使われることはありません。広告の取り扱いについては、<a href="index.html#ja-ads">プライバシーポリシーの「広告について」</a>をご覧ください。</p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 MulCale</span>
+      <span><a href="index.html">プライバシーポリシー</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+  <div id="lang-en" hidden lang="en">
+
+    <div class="titleblock">
+      <h1>Support</h1>
+      <div class="meta">Contact and FAQ for MulCale (iOS)</div>
+    </div>
+
+    <section class="policy">
+
+      <section id="en-contact">
+        <h2><span class="num">01</span>Contact</h2>
+        <p>For bug reports, feature requests, or any other questions, please email us. We will review your message and respond as soon as we can.</p><p><a href="mailto:app.contact001@gmail.com">app.contact001@gmail.com</a></p><div class="card"><p>When reporting a problem, it helps to include your iPhone model, iOS version, and which screen you were on and what you did when it happened.</p></div>
+      </section>
+
+      <section id="en-data">
+        <h2><span class="num">02</span>Where are my events stored?</h2>
+        <p>All events and tasks are stored only on your iPhone. Nothing is sent to a server run by the developer. See the <a href="index.html">Privacy Policy</a> for details.</p>
+      </section>
+
+      <section id="en-backup">
+        <h2><span class="num">03</span>Moving to a new iPhone</h2>
+        <p>In Settings, open "データ管理" (Data) and tap "バックアップを書き出す" (Export backup) to save your events, tasks, and settings into a single file. Save it somewhere outside your iPhone, such as your computer or iCloud Drive in the Files app. On your new iPhone, open the app and choose the file with "バックアップから復元" (Restore from backup).</p><div class="card"><p>Restoring replaces all events and tasks on that iPhone with the contents of the backup. If you restored by mistake, "復元前に戻す" (Undo restore) brings back what you had.</p><p>Deleting the app also deletes your events, so we recommend creating backups regularly.</p></div>
+      </section>
+
+      <section id="en-notify">
+        <h2><span class="num">04</span>Notifications don&rsquo;t arrive</h2>
+        <p>Please check the following:</p><ul><li>Notifications are allowed under iPhone Settings &rarr; Notifications &rarr; MulCale</li><li>Focus or Do Not Disturb is not turned on</li><li>Notifications are on in the app under Settings &rarr; "予定とタスク" (Events and tasks) &rarr; "通知" (Notifications)</li><li>The event or task itself has a notification time set</li></ul>
+      </section>
+
+      <section id="en-calendar">
+        <h2><span class="num">05</span>Using separate calendars</h2>
+        <p>You can keep separate calendars, such as one for work and one for your private life. Add them under Settings &rarr; "カレンダー" (Calendars) &rarr; "カレンダー管理" (Manage calendars), and switch between them from the calendar name at the top left.</p><p>The free plan allows up to two calendars. Premium removes this limit.</p>
+      </section>
+
+      <section id="en-template">
+        <h2><span class="num">06</span>Adding the same kind of event often</h2>
+        <p>Save it as a template to fill in the title, color, time, place, and more at once. Choose one from "テンプレート" (Template) when adding an event. You can also open an event and tap "テンプレートに登録" (Save as template).</p>
+      </section>
+
+      <section id="en-sync">
+        <h2><span class="num">07</span>Connecting to other calendars</h2>
+        <p>To stay simple and safe to use, the app does not connect to other calendars such as the iPhone Calendar app or Google Calendar.</p>
+      </section>
+
+      <section id="en-lock">
+        <h2><span class="num">08</span>App lock</h2>
+        <p>Turning on "アプリのロック" (App lock) in Settings requires Face ID or your passcode to open the app. A passcode must be set on your iPhone to use this feature. Widgets and notifications still show the names of events and tasks while the app is locked.</p>
+      </section>
+
+      <section id="en-premium">
+        <h2><span class="num">09</span>About Premium</h2>
+        <p>Premium is a one-time in-app purchase with no monthly fee. It removes ads and unlocks Home Screen widgets and more than two calendars.</p><p>You can purchase it from "プレミアムプラン" (Premium) at the top of Settings.</p><div class="card"><p>After moving to a new iPhone or reinstalling the app, Premium comes back as long as you use the same Apple Account you bought it with. If it doesn&rsquo;t, tap "購入を復元" (Restore purchase) on the Premium screen.</p><p>To request a refund, please use Apple&rsquo;s "Report a Problem" (<a href="https://reportaproblem.apple.com/" target="_blank" rel="noopener">reportaproblem.apple.com</a>). Payments are handled by Apple, so the developer cannot issue refunds.</p></div>
+      </section>
+
+      <section id="en-widget">
+        <h2><span class="num">10</span>Home Screen widgets</h2>
+        <p>With Premium, you can see a monthly calendar, today&rsquo;s events, and your tasks in Home Screen widgets. Touch and hold an empty area of the Home Screen, tap "Edit" at the top left, then "Add Widget", and choose "MulCale". You can change the background color and more under Settings &rarr; "見た目" (Appearance) &rarr; "ウィジェット" (Widgets).</p>
+      </section>
+
+      <section id="en-ads">
+        <h2><span class="num">11</span>Advertising</h2>
+        <p>The app shows ads to remain free. Purchasing Premium removes them. Your events and tasks are never used for advertising. See <a href="index.html#en-ads">"Advertising" in the Privacy Policy</a> for details.</p>
+      </section>
+
+    </section>
+
+    <footer class="pagefoot">
+      <span>© 2026 MulCale</span>
+      <span><a href="index.html">Privacy Policy</a> ・ app.contact001@gmail.com</span>
+    </footer>
+
+  </div>
+
+</div>
+
+<script>
+  (function () {
+    var ja = document.getElementById('lang-ja');
+    var en = document.getElementById('lang-en');
+    var btnJa = document.getElementById('btn-ja');
+    var btnEn = document.getElementById('btn-en');
+
+    function show(lang) {
+      var isJa = lang === 'ja';
+      ja.hidden = !isJa;
+      en.hidden = isJa;
+      btnJa.setAttribute('aria-pressed', String(isJa));
+      btnEn.setAttribute('aria-pressed', String(!isJa));
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('mulcale-privacy-lang', lang); } catch (e) {}
+    }
+
+    btnJa.addEventListener('click', function () { show('ja'); });
+    btnEn.addEventListener('click', function () { show('en'); });
+
+    var saved = null;
+    try { saved = localStorage.getItem('mulcale-privacy-lang'); } catch (e) {}
+
+    if (saved === 'en') {
+      show('en');
+    } else if (!saved && /^en/i.test(navigator.language || '')) {
+      show('en');
+    }
+  })();
+</script>
